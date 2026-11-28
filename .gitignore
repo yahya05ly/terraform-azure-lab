@@ -1,0 +1,9 @@
+# Terraform state files
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
+# Provider plugins downloaded by terraform init (very large, never commit)
+.terraform/
+plan.txt
+.lab8.env
