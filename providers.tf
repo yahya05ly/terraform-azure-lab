@@ -1,5 +1,4 @@
 # providers.tf
-# Configures the Azure provider for Terraform
 terraform {
   required_version = ">= 1.0"
 
@@ -12,6 +11,14 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.0"
     }
+  }
+
+  # REMOTE STATE BACKEND
+  backend "azurerm" {
+    resource_group_name  = "terraform-state-rg"
+    storage_account_name = "tfstate5111165d"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
   }
 }
 
